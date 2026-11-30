@@ -21,16 +21,19 @@ class Kshell < Formula
   depends_on macos: :sonoma
 
   def install
+    # Signed ad hoc either way: on its first start after `kshell setup`, kshell
+    # signs itself with this Mac's "kshell local signing" certificate, so macOS
+    # keeps its permissions across upgrades.
     if build.head?
       (buildpath/"wallpapers").install resource("wallpapers")
       ENV["KSHELL_SWIFT_FLAGS"] = "--disable-sandbox"
       ENV["KSHELL_SIGN_IDENTITY"] = "-"
       system "scripts/bundle.sh", "kshell.app"
+      prefix.install "kshell.app"
+    else
+      # The release holds just kshell.app, so Homebrew unpacks into it.
+      (prefix/"kshell.app").install Dir["*"]
     end
-    # Signed ad hoc either way: on its first start after `kshell setup`, kshell
-    # signs itself with this Mac's "kshell local signing" certificate, so macOS
-    # keeps its permissions across upgrades.
-    prefix.install "kshell.app"
     bin.install_symlink prefix/"kshell.app/Contents/MacOS/kshell"
   end
 
