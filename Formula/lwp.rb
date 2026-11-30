@@ -1,16 +1,25 @@
 class Lwp < Formula
   desc "Live wallpapers for macOS: looping videos and Metal shader skies"
   homepage "https://github.com/KaydenVRH/lwp"
-  url "https://github.com/KaydenVRH/lwp/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "f9b1a3ef8186add0c8c55cb3eb2c238f3771f053aa403c45805d024cd32e829e"
+  # A universal binary (Apple silicon and Intel): nothing to compile.
+  url "https://github.com/KaydenVRH/lwp/releases/download/v0.1.0/lwp-0.1.0-macos.tar.gz"
+  sha256 "efc6a3d59be2dfff5e587241ad23339ec52c45acd0d5435453cca25b8c8ec15a"
   license "Unlicense"
-  head "https://github.com/KaydenVRH/lwp.git", branch: "main"
 
-  depends_on "rust" => :build
+  # --HEAD builds from source.
+  head do
+    url "https://github.com/KaydenVRH/lwp.git", branch: "main"
+    depends_on "rust" => :build
+  end
+
   depends_on :macos
 
   def install
-    system "cargo", "install", *std_cargo_args
+    if build.head?
+      system "cargo", "install", *std_cargo_args
+    else
+      bin.install "lwp"
+    end
   end
 
   def caveats

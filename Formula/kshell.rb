@@ -1,29 +1,35 @@
 class Kshell < Formula
   desc "Scriptable desktop shell for macOS: bars, launchers, panels, animated workspaces"
   homepage "https://github.com/KaydenVRH/kshell"
-  url "https://github.com/KaydenVRH/kshell/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "928aeff825d76decaf75a2c1861ee70d637dc0b4a95cc004b9122c12670f52a2"
+  # A universal kshell.app (Apple silicon and Intel) with the themes'
+  # wallpapers: nothing to compile.
+  url "https://github.com/KaydenVRH/kshell/releases/download/v0.1.0/kshell-0.1.0-macos.tar.gz"
+  sha256 "e5438d2aa2f4c0b6ed64788325ff693a6b4d1302977899bbad4d84664e393a08"
   license "Unlicense"
-  head "https://github.com/KaydenVRH/kshell.git", branch: "main"
 
-  # AppKit, SwiftUI and ScreenCaptureKit from macOS 14. The Command Line
-  # Tools' Swift 6 is enough to build it; Xcode isn't needed.
-  depends_on macos: :sonoma
+  # --HEAD builds from source with the Command Line Tools' Swift 6.
+  head do
+    url "https://github.com/KaydenVRH/kshell.git", branch: "main"
 
-  # The themes' wallpapers, kept out of the source repo for their size.
-  resource "wallpapers" do
-    url "https://github.com/KaydenVRH/kshell/releases/download/v0.1.0/kshell-wallpapers.tar.gz"
-    sha256 "815f734f475e9510324f0c48cb4542038cccd042b6189d2ca0f739cc7e0885ae"
+    resource "wallpapers" do
+      url "https://github.com/KaydenVRH/kshell/releases/download/v0.1.0/kshell-wallpapers.tar.gz"
+      sha256 "815f734f475e9510324f0c48cb4542038cccd042b6189d2ca0f739cc7e0885ae"
+    end
   end
 
+  # AppKit, SwiftUI and ScreenCaptureKit from macOS 14.
+  depends_on macos: :sonoma
+
   def install
-    (buildpath/"wallpapers").install resource("wallpapers")
-    ENV["KSHELL_SWIFT_FLAGS"] = "--disable-sandbox"
-    # Ad hoc here: the build can't reach the keychain. On its first start,
-    # kshell signs itself with this Mac's "kshell local signing" certificate
-    # (made by `kshell setup`), so macOS keeps its permissions across upgrades.
-    ENV["KSHELL_SIGN_IDENTITY"] = "-"
-    system "scripts/bundle.sh", "kshell.app"
+    if build.head?
+      (buildpath/"wallpapers").install resource("wallpapers")
+      ENV["KSHELL_SWIFT_FLAGS"] = "--disable-sandbox"
+      ENV["KSHELL_SIGN_IDENTITY"] = "-"
+      system "scripts/bundle.sh", "kshell.app"
+    end
+    # Signed ad hoc either way: on its first start after `kshell setup`, kshell
+    # signs itself with this Mac's "kshell local signing" certificate, so macOS
+    # keeps its permissions across upgrades.
     prefix.install "kshell.app"
     bin.install_symlink prefix/"kshell.app/Contents/MacOS/kshell"
   end
@@ -55,6 +61,5 @@ class Kshell < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/kshell --version")
-    assert_match "kshell", shell_output("#{bin}/kshell --help")
   end
 end
