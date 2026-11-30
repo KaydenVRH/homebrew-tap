@@ -4,7 +4,7 @@ class Kshell < Formula
   # A universal kshell.app (Apple silicon and Intel) with the themes'
   # wallpapers: nothing to compile.
   url "https://github.com/KaydenVRH/kshell/releases/download/v0.1.0/kshell-0.1.0-macos.tar.gz"
-  sha256 "e5438d2aa2f4c0b6ed64788325ff693a6b4d1302977899bbad4d84664e393a08"
+  sha256 "d58223ca3a31945413a0194ef3d1a336b9d89e1d573e22029b33edcfdee9fc3d"
   license "Unlicense"
 
   # --HEAD builds from source with the Command Line Tools' Swift 6.
