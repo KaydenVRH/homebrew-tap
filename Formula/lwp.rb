@@ -2,8 +2,8 @@ class Lwp < Formula
   desc "Live wallpapers for macOS: looping videos and Metal shader skies"
   homepage "https://github.com/KaydenVRH/lwp"
   # A universal binary (Apple silicon and Intel): nothing to compile.
-  url "https://github.com/KaydenVRH/lwp/releases/download/v0.1.0/lwp-0.1.0-macos.tar.gz"
-  sha256 "efc6a3d59be2dfff5e587241ad23339ec52c45acd0d5435453cca25b8c8ec15a"
+  url "https://github.com/KaydenVRH/lwp/releases/download/v0.2.0/lwp-0.2.0-macos.tar.gz"
+  sha256 "9f842d05b38e6d9dbfa6368411fa4f6aba168fdb59261fc9d013614419823380"
   license "Unlicense"
 
   # --HEAD builds from source.

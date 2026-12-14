@@ -2,8 +2,8 @@ class YtTui < Formula
   desc "Search and watch YouTube in the terminal, with real video and sound in sync"
   homepage "https://github.com/KaydenVRH/yt-tui"
   # A universal binary (Apple silicon and Intel): nothing to compile.
-  url "https://github.com/KaydenVRH/yt-tui/releases/download/v0.2.0/yt-tui-0.2.0-macos.tar.gz"
-  sha256 "d8f895bd49e566e02847e6e412c7ea9f25ebb8d52ab95f1e6e7b2fc31205e83c"
+  url "https://github.com/KaydenVRH/yt-tui/releases/download/v0.3.0/yt-tui-0.3.0-macos.tar.gz"
+  sha256 "a62c66835dc5820beaef7da7b5cd2ecd6c417687a4c061a36e35ed701f4a7907"
   license "Unlicense"
 
   # --HEAD builds from source.

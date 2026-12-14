@@ -3,8 +3,8 @@ class Kshell < Formula
   homepage "https://github.com/KaydenVRH/kshell"
   # A universal kshell.app (Apple silicon and Intel) with the themes'
   # wallpapers: nothing to compile.
-  url "https://github.com/KaydenVRH/kshell/releases/download/v0.1.1/kshell-0.1.1-macos.tar.gz"
-  sha256 "07cff42fbc3a80bba9ddc7578937e4d81432f09a92c69ac5c5497c2c662ac75f"
+  url "https://github.com/KaydenVRH/kshell/releases/download/v0.2.0/kshell-0.2.0-macos.tar.gz"
+  sha256 "72cf145ddf2fd51ba4dac2400f4a9030fd210f3ea78844a564a2335a36861140"
   license "Unlicense"
 
   # --HEAD builds from source with the Command Line Tools' Swift 6.
@@ -12,8 +12,8 @@ class Kshell < Formula
     url "https://github.com/KaydenVRH/kshell.git", branch: "main"
 
     resource "wallpapers" do
-      url "https://github.com/KaydenVRH/kshell/releases/download/v0.1.1/kshell-wallpapers.tar.gz"
-      sha256 "461eff462c074ffc6b723ce7f77a705e1005f7b66380e2b943579444d605eb02"
+      url "https://github.com/KaydenVRH/kshell/releases/download/v0.2.0/kshell-wallpapers.tar.gz"
+      sha256 "ed117fea76e16c16ce1d123281fef9e8c2f1cd3eb3be0dce6f654c6bdd66d971"
     end
   end
 
